@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Veloura by Sugar Mumma</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #FFFFFF;
+      font-family: 'Jost', sans-serif;
+      color: #1A1A1A;
+    }
+
+    .top-bar {
+      background: #1A1A1A;
+      color: #B8935A;
+      text-align: center;
+      padding: 10px;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    nav {
+      background: #FFFFFF;
+      padding: 16px 60px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      border-bottom: 1px solid #B8935A;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-links-left {
+      display: flex;
+      gap: 16px;
+      list-style: none;
+    }
+
+    .nav-links-right {
+      display: flex;
+      gap: 16px;
+      list-style: none;
+      justify-content: flex-end;
+    }
+
+    .nav-links-left li,
+    .nav-links-right li {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #1A1A1A;
+      cursor: pointer;
+      transition: all 0.3s;
+      /* border: 1px solid transparent; */
+      border: 1px solid #B8935A;
+      padding: 8px 16px;
+    }
+
+    .nav-links-left li:hover,
+    .nav-links-right li:hover {
+      color: #FFFFFF;
+      background: #B8935A;
+      border: 1px solid #B8935A;
+    }
+    .nav-links-left li a,
+    .nav-links-right li a{
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .nav-logo {
+      text-align: center;
+    }
+
+    .nav-logo img {
+      height: 90px;
+      width: auto;
+    }
+
+    .slider {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    .slide-1 {
+      background-image: url('photo1.jpg');
+    }
+
+    .slide-2 {
+      background-image: url('photo2.jpg');
+    }
+
+    .slide-3 {
+      background-image: url('photo3.jpg');
+    }
+
+    .slide-4 {
+      background-image: url('photo4.jpg');
+    }
+
+    .slider-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.50);
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 20px;
+    }
+
+    .hero-tag {
+      font-size: 0.72rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #B8935A;
+    }
+
+    .hero-content h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      font-weight: 300;
+      color: #FFFFFF;
+      line-height: 1.1;
+      max-width: 700px;
+    }
+
+    .hero-content p {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 2px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .hero-btns a {
+      padding: 14px 40px;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .btn-gold {
+      background: #B8935A;
+      color: #FFFFFF;
+      border: 1px solid #B8935A;
+    }
+
+    .btn-gold:hover {
+      background: transparent;
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #FFFFFF;
+      border: 1px solid #FFFFFF;
+    }
+
+    .btn-outline:hover {
+      background: #FFFFFF;
+      color: #1A1A1A;
+    }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: flex;
+      gap: 10px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .dot.active {
+      background: #B8935A;
+    }
+
+    .about {
+      padding: 100px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      background: #FDF6EC;
+    }
+
+    .section-tag {
+      font-size: 0.72rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #B8935A;
+      margin-bottom: 16px;
+    }
+
+    .about-left h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: #1A1A1A;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .about-left p {
+      font-size: 0.9rem;
+      color: #666666;
+      line-height: 1.9;
+      margin-bottom: 14px;
+    }
+
+    .about-right {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .about-stat {
+      border-left: 2px solid #B8935A;
+      padding-left: 24px;
+    }
+
+    .about-stat h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 600;
+      color: #B8935A;
+      line-height: 1;
+    }
+
+    .about-stat p {
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #999999;
+      margin-top: 6px;
+    }
+/* 
+    .reviews {
+      padding: 80px;
+      background: #FFFFFF;
+      text-align: center;
+    }
+
+    .reviews h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: #1A1A1A;
+      margin-bottom: 50px;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .review-card {
+      background: #FDF6EC;
+      padding: 36px 28px;
+      text-align: left;
+    }
+
+    .review-stars {
+      color: #B8935A;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .review-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .review-name {
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #B8935A;
+    } */
+     .reviews {
+  padding: 80px;
+  background: #FFFFFF;
+  text-align: center;
+}
+
+.reviews h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: #1A1A1A;
+  margin-bottom: 50px;
+}
+
+.review-slider {
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+  min-height: 180px;
+}
+
+.review-slide {
+  display: none;
+  animation: fadeIn 0.8s ease;
+}
+
+.review-slide.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.review-stars {
+  color: #B8935A;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.review-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  color: #333;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.review-name {
+  font-size: 0.78rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #B8935A;
+}
+
+    footer {
+      background: #1A1A1A;
+      padding: 60px 80px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+    }
+
+    .footer-brand h3 {
+      color: #B8935A;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand p {
+      color: #666666;
+      font-size: 0.85rem;
+      line-height: 1.9;
+    }
+
+    .footer-col h4 {
+      color: #B8935A;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col ul li {
+      color: #666666;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .footer-col ul li:hover {
+      color: #B8935A;
+    }
+
+    .footer-col p {
+      color: #666666;
+      font-size: 0.85rem;
+      line-height: 1.9;
+    }
+
+    .footer-bottom {
+      grid-column: 1/-1;
+      border-top: 1px solid #333;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .footer-bottom p {
+      color: #555;
+      font-size: 0.75rem;
+    }
+
+    .footer-gold {
+      color: #B8935A;
+    }
+    .footer-col a{
+        color: #B8935A;
+        text-decoration: none;
+    }
+    .footer-col a:hover{
+        color: #FFFFFF;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  ✦ Orders via WhatsApp · Fresh Baked Daily · Custom Cakes Available ✦
+</div>
+
+<nav>
+  <ul class="nav-links-left">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menupage.html">Menu</a></li>
+  </ul>
+  <div class="nav-logo">
+    <a href="#">
+      <img src="veloura logo.jpj.png" alt="Veloura Bakery"/>
+    </a>
+  </div>
+  <ul class="nav-links-right">
+    <li><a href="achievement.html">Our Story</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="slider">
+  <div class="slide slide-1 active"></div>
+  <div class="slide slide-2"></div>
+  <div class="slide slide-3"></div>
+  <div class="slide slide-4"></div>
+  <div class="slider-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-tag">✦ Artisan Bakery · Est. 2024 ✦</p>
+    <h1>Baked with Love,<br>Crafted with Passion</h1>
+    <p>Where every bite tells a story</p>
+    <div class="hero-btns">
+      <a href="menupage.html" class="btn-gold">Our Menu</a>
+      <a href="achievement.html" class="btn-outline">Our Journey</a>
+    </div>
+  </div>
+  <div class="slider-dots">
+    <div class="dot active" onclick="goToSlide(0)"></div>
+    <div class="dot" onclick="goToSlide(1)"></div>
+    <div class="dot" onclick="goToSlide(2)"></div>
+    <div class="dot" onclick="goToSlide(3)"></div>
+  </div>
+</div>
+
+<section class="about">
+  <div class="about-left">
+    <p class="section-tag">✦ About Us ✦</p>
+    <h2>A Bakery Born from Sweet Dreams</h2>
+    <p>Veloura by Sugar Mumma was born from a simple belief — that every celebration deserves something truly special.</p>
+    <p>From traditional desi mithai to modern European pastries — we bridge two worlds in every bite.</p>
+  </div>
+  <div class="about-right">
+    <!-- <div class="about-stat">
+      <h3>500+</h3>
+      <p>Happy Customers</p>
+    </div>
+    <div class="about-stat">
+      <h3>50+</h3>
+      <p>Menu Items</p>
+    </div>
+    <div class="about-stat">
+      <h3>100%</h3>
+      <p>Made Fresh Daily</p>
+    </div> -->
+    <div class="about-stat">
+  <h3 class="count-num" data-target="500" data-suffix="+">0+</h3>
+  <p>Happy Customers</p>
+</div>
+<div class="about-stat">
+  <h3 class="count-num" data-target="50" data-suffix="+">0+</h3>
+  <p>Menu Items</p>
+</div>
+<div class="about-stat">
+  <h3 class="count-num" data-target="100" data-suffix="%">0%</h3>
+  <p>Made Fresh Daily</p>
+</div>
+  </div>
+</section>
+
+<!-- <section class="reviews">
+  <h2>What Our Customers Say</h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The cake was absolutely stunning — most delicious cake our guests ever tasted!"</p>
+      <p class="review-name">— Sneha A.</p>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The Tradiional mithai box sold out at my family gathering. Gulab jamun are the best!"</p>
+      <p class="review-name">— Raj P.</p>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Ordered 3 birthday cakes — every single time perfect. Won't go anywhere else!"</p>
+      <p class="review-name">— Kajal M.</p>
+    </div>
+  </div>
+</section> -->
+<section class="reviews">
+  <h2>What Our Customers Say</h2>
+  <div class="review-slider">
+    <div class="review-slide active">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The cake was absolutely stunning — most delicious cake our guests ever tasted!"</p>
+      <p class="review-name">— Naresh A.</p>
+    </div>
+    <div class="review-slide">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The traditional mithai box sold out at my family gathering. Gulab jamun are the best!"</p>
+      <p class="review-name">— Raj p.</p>
+    </div>
+    <div class="review-slide">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Ordered 3 birthday cakes — every single time perfect. Won't go anywhere else!"</p>
+      <p class="review-name">— Shivam G.</p>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-brand">
+    <h3>Veloura Bakery</h3>
+    <p>Handcrafted with love.<br>Every bite is a celebration.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Navigate</h4>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menupage.html">Menu</a></li>
+      <li><a href="achievement.html">Our Story</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <!-- <li><a href="">Dwarka Sector 8</a></li> -->
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Contact</h4>
+    <p><a href="https://wa.me/+919667296838" target="_blank">WhatsApp: +91 96672 96838</a><br>
+    <a href="https://www.instagram.com/velourabysugarmumma?igsh=ZGtqb201ZzBjcnNs">Instagram: @veloura.sugarmumma</a><br>
+   <a href="#"> Dwarka Sector 8<br>Mon - Sat: 9am - 9pm</a></p>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Veloura by Sugar Mumma. All rights reserved.</p>
+    <p class="footer-gold">Made with 🤍 & lots of sugar</p>
+  </div>
+</footer>
+
+<script>
+function countUp(el) {
+  var target = parseInt(el.getAttribute('data-target'));
+  var suffix = el.getAttribute('data-suffix') || '';
+  var duration = 2000;
+  var step = target / (duration / 16);
+  var current = 0;
+
+  var timer = setInterval(function() {
+    current += step;
+    if (current >= target) {
+      current = target;
+      clearInterval(timer);
+    }
+    el.textContent = Math.floor(current) + suffix;
+  }, 16);
+}
+
+var countObserver = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.count-num').forEach(countUp);
+      countObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.4 });
+
+var aboutSection = document.querySelector('.about');
+if (aboutSection) countObserver.observe(aboutSection);
+    var reviewCurrent = 0;
+var reviewSlides = document.querySelectorAll('.review-slide');
+
+setInterval(function() {
+  reviewSlides[reviewCurrent].classList.remove('active');
+  reviewCurrent = (reviewCurrent + 1) % reviewSlides.length;
+  reviewSlides[reviewCurrent].classList.add('active');
+}, 3000);
+  var current = 0;
+  var slides = document.querySelectorAll('.slide');
+  var dots = document.querySelectorAll('.dot');
+
+  function goToSlide(n) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = n;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+
+  setInterval(function() {
+    var next = (current + 1) % slides.length;
+    goToSlide(next);
+  }, 3000);
+</script>
+
+</body>
+</html>

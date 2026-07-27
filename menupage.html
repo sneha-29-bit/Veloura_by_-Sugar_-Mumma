@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Menu — Veloura by Sugar Mumma</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #FFFFFF;
+      font-family: 'Jost', sans-serif;
+      color: #1A1A1A;
+    }
+
+    nav {
+      background: #FFFFFF;
+      padding: 16px 60px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      border-bottom: 1px solid #B8935A;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-links-left {
+      display: flex;
+      gap: 16px;
+      list-style: none;
+    }
+
+    .nav-links-right {
+      display: flex;
+      gap: 16px;
+      list-style: none;
+      justify-content: flex-end;
+    }
+
+    .nav-links-left li,
+    .nav-links-right li {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #1A1A1A;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 1px solid #B8935A;
+      padding: 8px 16px;
+    }
+
+    .nav-links-left li:hover,
+    .nav-links-right li:hover {
+      background: #B8935A;
+      color: #FFFFFF;
+    }
+
+    .nav-links-left li a,
+    .nav-links-right li a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .nav-logo {
+      text-align: center;
+    }
+
+    .nav-logo img {
+      height: 90px;
+      width: auto;
+    }
+
+    .page-hero {
+      background: #1A1A1A;
+      padding: 100px 80px 60px;
+      text-align: center;
+    }
+
+    .page-tag {
+      font-size: 0.72rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #B8935A;
+      margin-bottom: 16px;
+    }
+
+    .page-hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      font-weight: 300;
+      color: #FFFFFF;
+      margin-bottom: 16px;
+    }
+
+    .page-hero p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .filter-bar {
+      padding: 40px 80px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      border-bottom: 1px solid rgba(184,147,90,0.2);
+    }
+
+    .filter-btn {
+      padding: 10px 24px;
+      background: transparent;
+      border: 1px solid rgba(184,147,90,0.4);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #666666;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: #B8935A;
+      color: #FFFFFF;
+      border-color: #B8935A;
+    }
+
+
+    .menu-section {
+      padding: 80px;
+    }
+
+    .menu-category {
+      margin-bottom: 80px;
+    }
+
+    .cat-badge {
+      display: inline-block;
+      background: #1A1A1A;
+      color: #B8935A;
+      font-size: 0.68rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      margin-bottom: 16px;
+    }
+
+    .cat-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 400;
+      color: #1A1A1A;
+      margin-bottom: 50px;
+      letter-spacing: 2px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .menu-card {
+      background: #FAF8F4;
+      padding: 32px 28px;
+      position: relative;
+      transition: all 0.3s;
+      border: 1px solid transparent;
+    }
+
+    .menu-card:hover {
+      border-color: #B8935A;
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(28,20,16,0.08);
+    }
+
+    .most-liked {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-size: 0.65rem;
+      letter-spacing: 1px;
+      color: #B8935A;
+      font-style: italic;
+    }
+
+    .menu-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: #1A1A1A;
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+
+    .menu-card .sub-desc {
+      font-size: 0.78rem;
+      color: #999999;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+    .menu-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+    .price-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .price-tag {
+      background: #FFFFFF;
+      border: 1px solid rgba(184,147,90,0.3);
+      padding: 6px 14px;
+      font-size: 0.75rem;
+      color: #555555;
+      letter-spacing: 0.5px;
+    }
+
+    .bestselling {
+      padding: 0 80px 80px;
+    }
+
+    .bestselling h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: #1A1A1A;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .best-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .best-card {
+      background: #1A1A1A;
+      padding: 36px 28px;
+      text-align: center;
+    }
+
+    .best-icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    .best-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    .best-card p {
+      font-size: 0.78rem;
+      color: #B8935A;
+    }
+
+  
+    .order-cta {
+      background: #FDF6EC;
+      padding: 80px;
+      text-align: center;
+    }
+
+    .order-cta h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: #1A1A1A;
+      margin-bottom: 16px;
+    }
+
+    .order-cta p {
+      font-size: 0.9rem;
+      color: #666666;
+      margin-bottom: 32px;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      background: #B8935A;
+      color: #FFFFFF;
+      padding: 14px 44px;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .btn-gold:hover {
+      background: #1A1A1A;
+    }
+
+    footer {
+      background: #1A1A1A;
+      padding: 60px 80px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+    }
+
+    .footer-brand h3 {
+      color: #B8935A;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand p {
+      color: #666666;
+      font-size: 0.85rem;
+      line-height: 1.9;
+    }
+
+    .footer-col h4 {
+      color: #B8935A;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col ul li a {
+      color: #666666;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-col ul li a:hover {
+      color: #B8935A;
+    }
+
+    .footer-col p {
+      color: #666666;
+      font-size: 0.85rem;
+      line-height: 1.9;
+    }
+
+    .footer-col a {
+      color: #B8935A;
+      text-decoration: none;
+    }
+
+    .footer-bottom {
+      grid-column: 1/-1;
+      border-top: 1px solid #333;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .footer-bottom p {
+      color: #555;
+      font-size: 0.75rem;
+    }
+
+    .footer-gold {
+      color: #B8935A;
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links-left, .nav-links-right { display: none; }
+      .page-hero { padding: 80px 24px 40px; }
+      .filter-bar { padding: 24px; }
+      .menu-section, .bestselling, .order-cta { padding: 40px 24px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .best-grid { grid-template-columns: repeat(2, 1fr); }
+      footer { grid-template-columns: 1fr; padding: 40px 24px; }
+    }
+
+  </style>
+</head>
+<body>
+
+
+<nav>
+  <ul class="nav-links-left">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menupage.html">Menu</a></li>
+  </ul>
+  <div class="nav-logo">
+    <a href="index.html">
+      <img src="veloura logo.jpj.png" alt="Veloura Bakery"/>
+    </a>
+  </div>
+  <ul class="nav-links-right">
+    <li><a href="achievement.html">Our Story</a></li>
+    <li><a href="#footer">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-tag">✦ Fresh Baked Daily ✦</div>
+  <h1>Our Menu</h1>
+  <p>Handcrafted with love — from signature classics to artisan delights</p>
+</div>
+
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterMenu('all', this)">All</button>
+  <button class="filter-btn" onclick="filterMenu('cakes', this)">Signature Cakes</button>
+  <button class="filter-btn" onclick="filterMenu('pastry', this)">Pastry</button>
+  <button class="filter-btn" onclick="filterMenu('cookies', this)">Cookies</button>
+  <button class="filter-btn" onclick="filterMenu('brownies', this)">Brownies</button>
+  <button class="filter-btn" onclick="filterMenu('cheesecake', this)">Cheesecakes</button>
+  <button class="filter-btn" onclick="filterMenu('cupcakes', this)">Cupcakes</button>
+  <button class="filter-btn" onclick="filterMenu('breads', this)">Breads</button>
+  <button class="filter-btn" onclick="filterMenu('chocolates', this)">Chocolates</button>
+  <button class="filter-btn" onclick="filterMenu('jars', this)">Jars</button>
+</div>
+
+
+<div class="menu-section">
+
+
+  <div class="menu-category" data-cat="cakes">
+    <div class="cat-badge">Featured</div>
+    <h2 class="cat-title">THE SIGNATURE CLASSICS</h2>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <span class="most-liked">Most Liked</span>
+        <img src="fruitcake.jpg" alt="fruitcake">
+        <h3>FRESH FRUIT CAKE</h3>
+        
+        <div class="price-tags">
+          <span class="price-tag">1/2 Kg - Rs. 650</span>
+          <span class="price-tag">1 Kg - Rs. 1200</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="most-liked">Most Liked</span>
+        <img src="nougatinecake.jpg" alt="nougatinecake">
+        <h3>NOUGATINE CAKE</h3>
+        <div class="price-tags">
+          <span class="price-tag">1/2 Kg - Rs. 600</span>
+          <span class="price-tag">1 Kg - Rs. 1100</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="most-liked">Most Liked</span>
+        <img src="coffeehazelnut.jpg" alt="coffeehazelnut">
+        <h3>COFFEE HAZELNUT</h3>
+        <div class="price-tags">
+          <span class="price-tag">1/2 Kg - Rs. 700</span>
+          <span class="price-tag">1 Kg - Rs. 1300</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="most-liked">Most Liked</span>
+        <img src="redvelvetcake.jpg" alt="redvelvet">
+        <h3>RED VELVET CAKE</h3>
+        <div class="price-tags">
+          <span class="price-tag">1/2 Kg - Rs. 700</span>
+          <span class="price-tag">1 Kg - Rs. 1300</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="most-liked">Most Liked</span>
+        <img src="chocolatecreamcake.jpg" alt="chocolatecake">
+        <h3>CHOCOLATE CREAM CAKE</h3>
+        <div class="price-tags">
+          <span class="price-tag">1/2 Kg - Rs. 650 (Coverture)</span>
+          <span class="price-tag">1/2 Kg - Rs. 500 (Compound)</span>
+          <span class="price-tag">1 Kg - Rs. 1300 (Coverture)</span>
+          <span class="price-tag">1 Kg - Rs. 1000 (Compound)</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="most-liked">Most Liked</span>
+        <img src="pineapplecake.jpg" alt="pineapplecake">
+        <h3>PINEAPPLE CAKE</h3>
+        <div class="price-tags">
+          <span class="price-tag">1/2 Kg - Rs. 550</span>
+          <span class="price-tag">1 Kg - Rs. 1000</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="most-liked">Most Liked</span>
+        <img src="blackforestcake.jpg" alt="forestcake">
+        <h3>BLACK FOREST CAKE</h3>
+        <div class="price-tags">
+          <span class="price-tag">1/2 Kg - Rs. 600</span>
+          <span class="price-tag">1 Kg - Rs. 1100</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="most-liked">Most Liked</span>
+        <img src="chocolatetruffle.jpg" alt="chocolatetruffle">
+        <h3>CHOCOLATE TRUFFLE</h3>
+        <div class="price-tags">
+          <span class="price-tag">1/2 Kg - Rs. 750 (Coverture)</span>
+          <span class="price-tag">1/2 Kg - Rs. 500 (Compound)</span>
+          <span class="price-tag">1 Kg - Rs. 1500 (Coverture)</span>
+          <span class="price-tag">1 Kg - Rs. 1000 (Compound)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-category" data-cat="pastry">
+    <div class="cat-badge">Pastry</div>
+    <h2 class="cat-title">THE ARTISAN CLASSICS</h2>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img src="opera.jpg" alt="opera">
+        <h3>OPÈRA</h3>
+        <div class="price-tags">
+          <span class="price-tag">1 Pc (80gm) - Rs. 180</span>
+          <span class="price-tag">1/2 Kg - Rs. 1100</span>
+          <span class="price-tag">1 Kg - Rs. 2000</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="Sacher.jpg" alt="sacher">
+        <h3>SACHER</h3>
+        <div class="price-tags">
+          <span class="price-tag">1 Pc (80gm) - Rs. 180</span>
+          <span class="price-tag">1/2 Kg - Rs. 1100</span>
+          <span class="price-tag">1 Kg - Rs. 2000</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="tiramisutub.jpg" alt="tiramisutub">
+        <h3>TIRAMISU TUB</h3>
+        <div class="price-tags">
+          <span class="price-tag">Single Tub - Rs. 350</span>
+          <span class="price-tag">Pack of 2 - Rs. 600</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="classicmudcake.jpg" alt="classicmudcake">
+        <h3>CLASSIC MUD CAKE</h3>
+        <div class="price-tags">
+          <span class="price-tag">1 Pc (80gm) - Rs. 160</span>
+          <span class="price-tag">1/2 Kg - Rs. 900</span>
+          <span class="price-tag">1 Kg - Rs. 1700</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-category" data-cat="cookies">
+    <div class="cat-badge">Cookies</div>
+    <h2 class="cat-title">BUTTER BLOOM</h2>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img src="almondbiscotti.jpg" alt="">
+        <h3>ALMOND BISCOTTI</h3>
+        <div class="price-tags">
+          <span class="price-tag">250gm - Rs. 300</span>
+          <span class="price-tag">1/2 Kg - Rs. 550</span>
+          <span class="price-tag">1 Kg - Rs. 1100</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="NANKHATAI.jpg" alt="NANKHATAI">
+        <h3>NANKHATAI (DESI GHEE)</h3>
+        <div class="price-tags">
+          <span class="price-tag">250gm - Rs. 350</span>
+          <span class="price-tag">1/2 Kg - Rs. 600</span>
+          <span class="price-tag">1 Kg - Rs. 1100</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="OATS & RAISINS COOKIES.jpg" alt="OATS & RAISINS COOKIES">
+        <h3>OATS & RAISINS COOKIES</h3>
+        <div class="price-tags">
+          <span class="price-tag">250gm - Rs. 250</span>
+          <span class="price-tag">1/2 Kg - Rs. 450</span>
+          <span class="price-tag">1 Kg - Rs. 800</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-badge" style="margin-top:50px">Cookies</div>
+    <h2 class="cat-title">THE BIG BAKES</h2>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img src="RED VELVET COOKIE.jpg" alt="RED VELVET COOKIE">
+        <h3>RED VELVET COOKIE</h3>
+        <div class="price-tags">
+          <span class="price-tag">1 Piece (100gm) - Rs. 80</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="CHOCOCHIP COOKIE.jpg" alt="CHOCOCHIP COOKIE">
+        <h3>CHOCOCHIP COOKIE</h3>
+        <div class="price-tags">
+          <span class="price-tag">1 Piece (100gm) - Rs. 80</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="CHOCOLATE FUDGE COOKIE.jpg" alt="CHOCOLATE FUDGE COOKIE">
+        <h3>CHOCOLATE FUDGE COOKIE</h3>
+        <div class="price-tags">
+          <span class="price-tag">1 Pc (100gm) - Rs. 130 (Coverture)</span>
+          <span class="price-tag">1 Pc (100gm) - Rs. 80 (Compound)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-category" data-cat="brownies">
+    <div class="cat-badge">Brownies</div>
+    <h2 class="cat-title">BROWNIE D'AMOUR</h2>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img src="CLASSIC BROWNIE.jpg" alt="CLASSIC BROWNIE">
+        <h3>CLASSIC BROWNIE</h3>
+        <div class="price-tags">
+          <span class="price-tag">350gm - Rs. 700 (Coverture)</span>
+          <span class="price-tag">350gm - Rs. 500 (Compound)</span>
+          <span class="price-tag">Single - Rs. 140 (Coverture)</span>
+          <span class="price-tag">Single - Rs. 100 (Compound)</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="WALNUT BROWNIE.jpg" alt="WALNUT BROWNIE">
+        <h3>WALNUT BROWNIE</h3>
+        <div class="price-tags">
+          <span class="price-tag">350gm - Rs. 700 (Coverture)</span>
+          <span class="price-tag">350gm - Rs. 500 (Compound)</span>
+          <span class="price-tag">Single - Rs. 140 (Coverture)</span>
+          <span class="price-tag">Single - Rs. 100 (Compound)</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="NUTELLA BROWNIE.jpg" alt="NUTELLA BROWNIE">
+        <h3>NUTELLA BROWNIE</h3>
+        <div class="price-tags">
+          <span class="price-tag">350gm - Rs. 700 (Coverture)</span>
+          <span class="price-tag">350gm - Rs. 500 (Compound)</span>
+          <span class="price-tag">Single - Rs. 140 (Coverture)</span>
+          <span class="price-tag">Single - Rs. 100 (Compound)</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="BISCOFF BROWNIE.jpg" alt="BISCOFF BROWNIE">
+        <h3>BISCOFF BROWNIE</h3>
+        <div class="price-tags">
+          <span class="price-tag">350gm - Rs. 700 (Coverture)</span>
+          <span class="price-tag">350gm - Rs. 500 (Compound)</span>
+          <span class="price-tag">Single - Rs. 140 (Coverture)</span>
+          <span class="price-tag">Single - Rs. 100 (Compound)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="menu-category" data-cat="cheesecake">
+    <div class="cat-badge">Cheesecakes</div>
+    <h2 class="cat-title">SAY CHEESEEE!</h2>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img src="NEWYORK CHEESECAKE.jpg" alt="NEWYORK CHEESECAKE">
+        <h3>NEWYORK CHEESECAKE</h3>
+        <div class="price-tags">
+          <span class="price-tag">250gm - Rs. 300</span>
+          <span class="price-tag">1/2 Kg - Rs. 600</span>
+          <span class="price-tag">1 Kg - Rs. 1200</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="BLUEBERRY CHEESECAKE.jpg" alt="BLUEBERRY CHEESECAKE">
+        <h3>BLUEBERRY CHEESECAKE</h3>
+        <div class="price-tags">
+          <span class="price-tag">250gm - Rs. 300</span>
+          <span class="price-tag">1/2 Kg - Rs. 600</span>
+          <span class="price-tag">1 Kg - Rs. 1200</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="LOTUS BISCOFF CHEESECAKE.jpg" alt="LOTUS BISCOFF CHEESECAKE">
+        <h3>LOTUS BISCOFF CHEESECAKE</h3>
+        <div class="price-tags">
+          <span class="price-tag">250gm - Rs. 300</span>
+          <span class="price-tag">1/2 Kg - Rs. 600</span>
+          <span class="price-tag">1 Kg - Rs. 1200</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="NUTELLA CHEESECAKE.jpg" alt="NUTELLA CHEESECAKE">
+        <h3>NUTELLA CHEESECAKE</h3>
+        <div class="price-tags">
+          <span class="price-tag">250gm - Rs. 300</span>
+          <span class="price-tag">1/2 Kg - Rs. 600</span>
+          <span class="price-tag">1 Kg - Rs. 1200</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="menu-category" data-cat="cupcakes">
+    <div class="cat-badge">Cupcakes</div>
+    <h2 class="cat-title">WHISKED WONDERS</h2>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <span class="most-liked">Most Liked</span>
+        <img src="CHOCOLATE CUPCAKE.jpg" alt="CHOCOLATE CUPCAKE">
+        <h3>CHOCOLATE CUPCAKE</h3>
+        <div class="price-tags">
+          <span class="price-tag">1 Pc - Rs. 120 (Coverture)</span>
+          <span class="price-tag">1 Pc - Rs. 70 (Compound)</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="VANILLA CUPCAKE.jpg" alt="VANILLA CUPCAKE">
+        <h3>VANILLA CUPCAKE</h3>
+        <div class="price-tags">
+          <span class="price-tag">1 Piece - Rs. 60</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="most-liked">Most Liked</span>
+        <img src="BLUEBERRY CRUMBLE MUFFIN.jpg" alt="BLUEBERRY CRUMBLE MUFFIN">
+        <h3>BLUEBERRY CRUMBLE MUFFIN</h3>
+        <div class="price-tags">
+          <span class="price-tag">1 Piece - Rs. 80</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-category" data-cat="breads">
+    <div class="cat-badge">Breads</div>
+    <h2 class="cat-title">FRESH BREADS FROM THE OVEN</h2>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img src="LAVASH.jpg" alt="LAVASH">
+        <h3>LAVASH</h3>
+        <div class="price-tags">
+          <span class="price-tag">Small Box (100gm) - Rs. 150</span>
+          <span class="price-tag">Big Box (150gm) - Rs. 220</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="FOCCACIA.jpg" alt="FOCCACIA">
+        <h3>FOCCACIA</h3>
+        <div class="price-tags">
+          <span class="price-tag">1/2 Kg - Rs. 300</span>
+          <span class="price-tag">1 Kg - Rs. 500</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-category" data-cat="chocolates">
+    <div class="cat-badge">Cocoa Bites</div>
+    <h2 class="cat-title">COCOA ALCHEMY</h2>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img src="CHOCOLATE BARS.jpg" alt="CHOCOLATE BARS">
+        <h3>CHOCOLATE BARS</h3>
+        <p class="sub-desc">White / Milk / Dark Chocolate</p>
+        <div class="price-tags">
+          <span class="price-tag">1 Bar - Rs. 300 (Coverture)</span>
+          <span class="price-tag">1 Bar - Rs. 200 (Compound)</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <h3>CHOCOLATE BONBONS</h3>
+        <img src="CHOCOLATE BONBONS.jpg" alt="CHOCOLATE BONBONS">
+        <p class="sub-desc">Any Flavour</p>
+        <div class="price-tags">
+          <span class="price-tag">1 Pc - Rs. 45 (Coverture)</span>
+          <span class="price-tag">1 Pc - Rs. 30 (Compound)</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="CHOCOLATE TRUFFLES.jpg" alt="CHOCOLATE TRUFFLES">
+        <h3>CHOCOLATE TRUFFLES</h3>
+        <p class="sub-desc">Nutmeg Sesame / Rum / Fig Truffles</p>
+        <div class="price-tags">
+          <span class="price-tag">1 Pc - Rs. 40 (Coverture)</span>
+          <span class="price-tag">1 Pc - Rs. 30 (Compound)</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="ALMOND ROCHERS.jpg" alt="ALMOND ROCHERS">
+        <h3>ALMOND ROCHERS</h3>
+        <div class="price-tags">
+          <span class="price-tag">250gm - Rs. 500 (Coverture)</span>
+          <span class="price-tag">250gm - Rs. 300 (Compound)</span>
+          <span class="price-tag">1/2 Kg - Rs. 950 (Coverture)</span>
+          <span class="price-tag">1/2 Kg - Rs. 600 (Compound)</span>
+          <span class="price-tag">1 Kg - Rs. 1800 (Coverture)</span>
+          <span class="price-tag">1 Kg - Rs. 1200 (Compound)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-category" data-cat="jars">
+    <div class="cat-badge">Jars</div>
+    <h2 class="cat-title">PLEASURE IN A POT</h2>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <h3>BISCOFF CHEESECAKE</h3>Jar/Tub
+        <div class="price-tags">
+          <span class="price-tag">Single Tub - Rs. 300</span>
+          <span class="price-tag">Pack of 2 - Rs. 500</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <h3>SAFFRON MILK CAKE</h3>Jar/Tub
+        <div class="price-tags">
+          <span class="price-tag">Single Tub - Rs. 300</span>
+          <span class="price-tag">Pack of 2 - Rs. 500</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <h3>CLASSIC FRESHFRUIT</h3>Jar/Tub
+        <div class="price-tags">
+          <span class="price-tag">Single Tub - Rs. 300</span>
+          <span class="price-tag">Pack of 2 - Rs. 500</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <h3>NUTELLA JAR</h3>Jar/Tub
+        <div class="price-tags">
+          <span class="price-tag">Single Tub - Rs. 300</span>
+          <span class="price-tag">Pack of 2 - Rs. 500</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <h3>BANOFFEE JAR</h3>Jar/Tub
+        <div class="price-tags">
+          <span class="price-tag">Single Tub - Rs. 300</span>
+          <span class="price-tag">Pack of 2 - Rs. 500</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-badge" style="margin-top:50px; background:#8B1A4A;">Must Try</div>
+    <h2 class="cat-title">ARABIAN KNIGHTS</h2>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img src="BAKLAVA.jpg" alt="BAKLAVA">
+        <h3>BAKLAVA</h3>
+        <div class="price-tags">
+          <span class="price-tag">250gm - Rs. 800</span>
+          <span class="price-tag">1/2 Kg - Rs. 1500</span>
+          <span class="price-tag">1 Kg - Rs. 3000</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="BASBOUSA.jpg" alt="BASBOUSA">
+        <h3>BASBOUSA</h3>
+        <div class="price-tags">
+          <span class="price-tag">250gm - Rs. 600</span>
+          <span class="price-tag">1/2 Kg - Rs. 1100</span>
+          <span class="price-tag">1 Kg - Rs. 2000</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-category" data-cat="cakes">
+    <div class="cat-badge">Cake Slices</div>
+    <h2 class="cat-title">SLICE OF COMFORT</h2>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img src="ATTA JAGGERY CRUMBLE CAKE.jpg" alt="ATTA JAGGERY CRUMBLE CAKE">
+        <h3>ATTA JAGGERY CRUMBLE CAKE</h3>
+        <div class="price-tags">
+          <span class="price-tag">1 Loaf (250gm) - Rs. 350</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="CARROT CAKE (SEASONAL).jpg" alt="CARROT CAKE (SEASONAL)">
+        <h3>CARROT CAKE (SEASONAL)</h3>
+        <div class="price-tags">
+          <span class="price-tag">1 Loaf (250gm) - Rs. 300</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="PLUM CAKE.jpg" alt="PLUM CAKE">
+        <h3>PLUM CAKE (SEASONAL)</h3>
+        <div class="price-tags">
+          <span class="price-tag">1 Loaf (250gm) - Rs. 500</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="CHOCOLATE CAKE.jpg" alt="CHOCOLATE CAKE">
+        <h3>CHOCOLATE CAKE</h3>
+        <div class="price-tags">
+          <span class="price-tag">1 Loaf (250gm) - Rs. 350</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="MADELEINES.jpg" alt="MADELEINES">
+        <h3>MADELEINES</h3>
+        <div class="price-tags">
+          <span class="price-tag">Box of 4 - Rs. 180</span>
+          <span class="price-tag">Box of 6 - Rs. 260</span>
+          <span class="price-tag">Box of 8 - Rs. 320</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="LEMON TEA CAKE.jpg" alt="LEMON TEA CAKE">
+        <h3>LEMON TEA CAKE</h3>
+        <div class="price-tags">
+          <span class="price-tag">1 Loaf (250gm) - Rs. 300</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="ALMOND PISTACHIO CAKE.jpg" alt="ALMOND PISTACHIO CAKE">
+        <h3>ALMOND / PISTACHIO CAKE</h3>
+        <div class="price-tags">
+          <span class="price-tag">1 Loaf (250gm) - Rs. 350</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="CARAMEL BANANA CAKE.jpg" alt="CARAMEL BANANA CAKE">
+        <h3>CARAMEL BANANA CAKE</h3>
+        <div class="price-tags">
+          <span class="price-tag">1 Loaf (250gm) - Rs. 300</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="TUTTI FRUTTI CAKE.jpg" alt="TUTTI FRUTTI CAKE">
+        <h3>TUTTI FRUTTI CAKE</h3>
+        <div class="price-tags">
+          <span class="price-tag">1 Loaf (250gm) - Rs. 250</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!-- <div class="bestselling">
+  <h2>Our Best Sellers</h2>
+  <div class="best-grid">
+    <div class="best-card">
+      <div class="best-icon">🎂</div>
+      <h3>Red Velvet Cake</h3>
+      <p>Most Ordered Cake</p>
+    </div>
+    <div class="best-card">
+      <div class="best-icon">🍫</div>
+      <h3>Nutella Brownie</h3>
+      <p>Customer Favourite</p>
+    </div>
+    <div class="best-card">
+      <div class="best-icon">🧁</div>
+      <h3>Chocolate Cupcake</h3>
+      <p>Top Pick</p>
+    </div>
+    <div class="best-card">
+      <div class="best-icon">🍮</div>
+      <h3>Biscoff Cheesecake</h3>
+      <p>Trending Now</p>
+    </div>
+  </div>
+</div> -->
+<div class="bestselling">
+  <h2>Our Best Sellers</h2>
+<div class="best-grid">
+  <div class="best-card" onclick="scrollToFilter('cakes')" style="cursor:pointer">
+    <div class="best-icon">🎂</div>
+    <h3>Red Velvet Cake</h3>
+    <p>Most Ordered Cake</p>
+  </div>
+  <div class="best-card" onclick="scrollToFilter('brownies')" style="cursor:pointer">
+    <div class="best-icon">🍫</div>
+    <h3>Nutella Brownie</h3>
+    <p>Customer Favourite</p>
+  </div>
+  <div class="best-card" onclick="scrollToFilter('cupcakes')" style="cursor:pointer">
+    <div class="best-icon">🧁</div>
+    <h3>Chocolate Cupcake</h3>
+    <p>Top Pick</p>
+  </div>
+  <div class="best-card" onclick="scrollToFilter('cheesecake')" style="cursor:pointer">
+    <div class="best-icon">🍮</div>
+    <h3>Biscoff Cheesecake</h3>
+    <p>Trending Now</p>
+  </div>
+</div>
+</div>
+<div class="order-cta">
+  <h2>Ready to Order?</h2>
+  <p>Contact us via WhatsApp for custom orders and special requests</p>
+  <a href="https://wa.me/+91 96672 96838" target="_blank" class="btn-gold">Order via WhatsApp</a>
+
+</div>
+
+<footer id="footer">
+  <div class="footer-brand">
+    <h3>Veloura Bakery</h3>
+    <p>Handcrafted with love.<br>Every bite is a celebration.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Navigate</h4>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menupage.html">Menu</a></li>
+      <li><a href="achievement.html">Our Story</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Contact</h4>
+    <p>
+      <a href="https://wa.me/+919667296838" target="_blank">WhatsApp: +91 96672 96838</a><br>
+
+      <a href="https://www.instagram.com/velourabysugarmumma?igsh=ZGtqb201ZzBjcnNs" target="_blank">Instagram: @veloura.sugarmumma</a><br>
+      Mon - Sat: 9am - 9pm
+    </p>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Veloura by Sugar Mumma. All rights reserved.</p>
+    <p class="footer-gold">Made with 🤍 & lots of sugar</p>
+  </div>
+</footer>
+
+<script>
+    function scrollToFilter(cat) {
+  var btn = document.querySelector('[onclick="filterMenu(\'' + cat + '\', this)"]');
+  if (btn) {
+    filterMenu(cat, btn);
+    document.querySelector('.filter-bar').scrollIntoView({ behavior: 'smooth' });
+  }
+}
+  function filterMenu(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    document.querySelectorAll('.menu-category').forEach(function(sec) {
+      if (cat === 'all' || sec.dataset.cat === cat) {
+        sec.style.display = 'block';
+      } else {
+        sec.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Story — Veloura by Sugar Mumma</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #FFFFFF;
+      font-family: 'Jost', sans-serif;
+      color: #1A1A1A;
+    }
+
+    nav {
+      background: #FFFFFF;
+      padding: 16px 60px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      border-bottom: 1px solid #B8935A;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-links-left {
+      display: flex;
+      gap: 16px;
+      list-style: none;
+    }
+
+    .nav-links-right {
+      display: flex;
+      gap: 16px;
+      list-style: none;
+      justify-content: flex-end;
+    }
+
+    .nav-links-left li,
+    .nav-links-right li {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #1A1A1A;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 1px solid #B8935A;
+      padding: 8px 16px;
+    }
+
+    .nav-links-left li:hover,
+    .nav-links-right li:hover {
+      background: #B8935A;
+      color: #FFFFFF;
+    }
+
+    .nav-links-left li a,
+    .nav-links-right li a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .nav-logo {
+      text-align: center;
+    }
+
+    .nav-logo img {
+      height: 90px;
+      width: auto;
+    }
+
+    .page-hero {
+      background: #1A1A1A;
+      padding: 120px 80px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(184,147,90,0.15) 0%, transparent 70%);
+    }
+
+    .page-tag {
+      font-size: 0.72rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #B8935A;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 6rem);
+      font-weight: 300;
+      color: #FFFFFF;
+      line-height: 1.1;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 24px;
+    }
+
+    .page-hero p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.6);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.9;
+      position: relative;
+      z-index: 1;
+    }
+
+    .story {
+      padding: 100px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      background: #FFFFFF;
+    }
+
+    .story-left h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: #1A1A1A;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .story-left p {
+      font-size: 0.9rem;
+      color: #666666;
+      line-height: 1.9;
+      margin-bottom: 16px;
+    }
+
+    .section-tag {
+      font-size: 0.72rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #B8935A;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .gold-line {
+      width: 50px;
+      height: 2px;
+      background: #B8935A;
+      margin: 28px 0;
+    }
+
+    .story-right {
+      background: #FDF6EC;
+      padding: 50px 44px;
+    }
+
+    .story-right h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: #1A1A1A;
+      margin-bottom: 20px;
+    }
+
+    .story-right p {
+      font-size: 0.9rem;
+      color: #666666;
+      line-height: 1.9;
+      margin-bottom: 16px;
+    }
+    .expertise {
+      padding: 100px 80px;
+      background: #FDF6EC;
+    }
+
+    .expertise-header {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .expertise-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: #1A1A1A;
+      margin-bottom: 16px;
+    }
+
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .expertise-card {
+      background: #FFFFFF;
+      padding: 50px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.35s;
+    }
+
+    .expertise-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #B8935A;
+      transform: scaleX(0);
+      transition: transform 0.35s;
+    }
+
+    .expertise-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .expertise-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(28,20,16,0.08);
+    }
+
+    .card-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 600;
+      color: rgba(184,147,90,0.2);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .expertise-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: #1A1A1A;
+      margin-bottom: 14px;
+    }
+
+    .expertise-card p {
+      font-size: 0.88rem;
+      color: #666666;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .expertise-list {
+      list-style: none;
+    }
+
+    .expertise-list li {
+      font-size: 0.82rem;
+      color: #666666;
+      line-height: 1.8;
+      padding-left: 16px;
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .expertise-list li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      color: #B8935A;
+      font-size: 0.6rem;
+      top: 4px;
+    }
+    .founder {
+      padding: 100px 80px;
+      background: #1A1A1A;
+      text-align: center;
+    }
+
+    .quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 8rem;
+      color: rgba(184,147,90,0.2);
+      line-height: 0.5;
+      margin-bottom: 30px;
+    }
+
+    .quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 300;
+      font-style: italic;
+      color: #FFFFFF;
+      line-height: 1.7;
+      max-width: 800px;
+      margin: 0 auto 32px;
+    }
+
+    .quote-author {
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #B8935A;
+    }
+
+    .awards {
+      padding: 100px 80px;
+      background: #FFFFFF;
+    }
+
+    .awards-header {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .awards-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: #1A1A1A;
+      margin-bottom: 16px;
+    }
+
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .award-card {
+      border: 1px solid rgba(184,147,90,0.3);
+      padding: 40px 30px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .award-card:hover {
+      border-color: #B8935A;
+      transform: translateY(-4px);
+    }
+
+    .award-icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+
+    .award-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: #1A1A1A;
+      margin-bottom: 10px;
+    }
+
+    .award-card p {
+      font-size: 0.82rem;
+      color: #999999;
+      line-height: 1.7;
+    }
+    .customer-love {
+      padding: 100px 80px;
+      background: #FDF6EC;
+      text-align: center;
+    }
+
+    .customer-love h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: #1A1A1A;
+      margin-bottom: 16px;
+    }
+
+    .customer-love > p {
+      font-size: 0.9rem;
+      color: #666666;
+      margin-bottom: 60px;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .review-card {
+      background: #FFFFFF;
+      padding: 40px 32px;
+      text-align: left;
+      position: relative;
+    }
+
+    .review-stars {
+      color: #B8935A;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    .review-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .review-name {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #B8935A;
+    }
+
+    .promise {
+      padding: 100px 80px;
+      background: #FFFFFF;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .promise h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: #1A1A1A;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .promise p {
+      font-size: 0.9rem;
+      color: #666666;
+      line-height: 1.9;
+      margin-bottom: 16px;
+    }
+
+    .promise-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    .promise-stat {
+      background: #FDF6EC;
+      padding: 30px 24px;
+      text-align: center;
+    }
+
+    .promise-stat h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 600;
+      color: #B8935A;
+      line-height: 1;
+    }
+
+    .promise-stat p {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #999999;
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+
+    footer {
+      background: #1A1A1A;
+      padding: 60px 80px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+    }
+
+    .footer-brand h3 {
+      color: #B8935A;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand p {
+      color: #666666;
+      font-size: 0.85rem;
+      line-height: 1.9;
+    }
+
+    .footer-col h4 {
+      color: #B8935A;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col ul li a {
+      color: #666666;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-col ul li a:hover {
+      color: #B8935A;
+    }
+
+    .footer-col p {
+      color: #666666;
+      font-size: 0.85rem;
+      line-height: 1.9;
+    }
+
+    .footer-col a {
+      color: #B8935A;
+      text-decoration: none;
+    }
+
+    .footer-bottom {
+      grid-column: 1/-1;
+      border-top: 1px solid #333;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .footer-bottom p {
+      color: #555;
+      font-size: 0.75rem;
+    }
+
+    .footer-gold {
+      color: #B8935A;
+    }
+
+  </style>
+</head>
+<body>
+
+<nav>
+  <ul class="nav-links-left">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menupage.html">Menu</a></li>
+  </ul>
+  <div class="nav-logo">
+    <a href="index.html">
+      <img src="veloura logo.jpj.png" alt="Veloura Bakery"/>
+    </a>
+  </div>
+  <ul class="nav-links-right">
+    <li><a href="achievement.html">Our Story</a></li>
+    <li><a href="#footer">Contact</a></li>
+  </ul>
+</nav>
+<section class="page-hero">
+  <div class="page-tag">✦ Est. 2024 · Veloura by Sugar Mumma ✦</div>
+  <h1>Our Story &<br>Philosophy</h1>
+  <p>Where the art of traditional baking meets modern culinary sophistication.</p>
+</section>
+<section class="story">
+  <div class="story-left">
+    <span class="section-tag">✦ Who We Are ✦</span>
+    <h2>More Than Just a Bakery</h2>
+    <p>Welcome to Veloura by Sugar Mumma, where the art of traditional baking meets modern culinary sophistication. Born from a lifelong passion for exceptional flavors, Veloura is more than just a bakery — it is a destination for those who appreciate the finer things in life.</p>
+    <p>The name "Veloura" reflects our core philosophy: creating textures as smooth and luxurious as velvet, paired with the comforting, time-honored warmth that "Sugar Mumma" has always been known for.</p>
+
+    <p>We believe that every meal should be an experience, and every dessert a celebration. From your morning artisanal pastry to an elegant evening dessert, we pour love, precision, and creativity into everything we serve.</p>
+  </div>
+  <div class="story-right">
+    <h3>The Veloura Promise</h3>
+    <p>We believe that exceptional food starts with exceptional ingredients. That is why we never take shortcuts.</p>
+    <p>We source the finest local dairy, premium imported chocolates, and fresh, seasonal fruits to ensure every bite is perfection.</p>
+    <p>Whether you are joining us for a quiet morning coffee, picking up a centerpiece cake for a family gathering, or enjoying a leisurely lunch with friends — we welcome you to our table.</p>
+    <p><em>Experience the magic of Veloura by Sugar Mumma — where sweetness finds its soul.</em></p>
+  </div>
+</section>
+<section class="expertise">
+  <div class="expertise-header">
+    <span class="section-tag">✦ Our Expertise ✦</span>
+    <h2>Three Pillars of Excellence</h2>
+  </div>
+  <div class="expertise-grid">
+    <div class="expertise-card">
+      <div class="card-num">01</div>
+      <h3>Artisanal Bakery & Viennoiserie</h3>
+      <p>Our bakery is the beating heart of Veloura. We specialize in the meticulous art of laminated doughs and traditional fermentation.</p>
+      <ul class="expertise-list">
+        <li>Signature croissants with golden, flaky crust and rich honeycomb interior</li>
+        <li>Sourdough & Artisanal Breads baked fresh daily</li>
+        <li>Slow-fermentation process for deep, complex flavors</li>
+      </ul>
+    </div>
+    <div class="expertise-card">
+      <div class="card-num">02</div>
+      <h3>Haute Pâtisserie & Custom Cakes</h3>
+      <p>Led by a passion for flavor harmony and visual elegance, our pastry chefs treat every dessert like a canvas.</p>
+      <ul class="expertise-list">
+        <li>Multi-layered mousses, crisp tarts and delicate macarons</li>
+        <li>Bespoke celebration cakes for weddings & milestones</li>
+        <li>Custom luxury designs that taste as breathtaking as they look</li>
+      </ul>
+    </div>
+    <div class="expertise-card">
+      <div class="card-num">03</div>
+      <h3>The Restaurant Experience</h3>
+      <p>Veloura bridges the gap between a luxury bakery and a gourmet bistro. Our curated menu complements our baked goods.</p>
+      <ul class="expertise-list">
+        <li>Savory dishes and artisanal sandwiches on house-made breads</li>
+        <li>Vibrant, seasonal plates for brunch and lunch</li>
+        <li>Premium coffee perfectly paired with our sweet and savory menu</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="founder">
+  <div class="quote-mark">"</div>
+  <p class="quote-text">Baking isn't just about flour, sugar, and butter — it's about chemistry, patience, and heart. With Veloura, I wanted to create a space where the comforting, nostalgic warmth of home baking meets the elegance of luxury pastry. Every recipe we create is a piece of my story, shared with love at your table.</p>
+  <div class="quote-author">— Sugar Mumma, Founder & Head Baker</div>
+</section>
+<section class="awards">
+  <div class="awards-header">
+    <span class="section-tag">✦ Recognition ✦</span>
+    <h2>Awards & Certifications</h2>
+  </div>
+  <div class="awards-grid">
+    <div class="award-card">
+      <div class="award-icon">🏆</div>
+      <h3>Best Artisan Bakery 2024</h3>
+      <p>Recognized for excellence in handcrafted baked goods and commitment to quality ingredients.</p>
+    </div>
+    <div class="award-card">
+      <div class="award-icon">⭐</div>
+      <h3>Customer Choice Award</h3>
+      <p>Voted by our community as the most loved bakery for custom cakes and celebration desserts.</p>
+    </div>
+    <div class="award-card">
+      <div class="award-icon">🎂</div>
+      <h3>Excellence in Pastry Arts</h3>
+      <p>Certified excellence in Haute Pâtisserie and modern European baking techniques.</p>
+    </div>
+  </div>
+</section>
+<section class="customer-love">
+  <span class="section-tag">✦ Customer Love ✦</span>
+  <h2>What Our Customers Say</h2>
+  <p>Every review is a story of a moment made sweeter by Veloura.</p>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The wedding cake was absolutely stunning — not just beautiful but the most delicious cake our guests had ever tasted. Sugar Mumma understood our vision completely."</p>
+      <p class="review-name">— Subh A. · Wedding Client</p>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The fesitval mithai box sold out at my family gathering. Everyone kept asking where it was from. The gulab jamun are the best I have had outside my dadi's kitchen!"</p>
+      <p class="review-name">— Raj Pandey. · Repeat Customer</p>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The Biscoff cake was out of this world. I have ordered 3 birthday cakes from Veloura now and every single time it is perfect. Would not go anywhere else."</p>
+      <p class="review-name">— Sneha K. · Regular Customer</p>
+    </div>
+  </div>
+</section>
+<section class="promise">
+  <div>
+    <span class="section-tag">✦ By The Numbers ✦</span>
+    <h2>Our Journey in Numbers</h2>
+    <p>From a home kitchen to a beloved community bakery — every number represents a moment of joy we created together.</p>
+    <p>We are proud of every cake baked, every customer served, and every celebration we have been a part of.</p>
+  </div>
+  <div class="promise-stats">
+    <div class="promise-stat">
+      <h3>500+</h3>
+      <p>Happy Customers</p>
+    </div>
+    <div class="promise-stat">
+      <h3>60+</h3>
+      <p>Weddings Served</p>
+    </div>
+    <div class="promise-stat">
+      <h3>4.9</h3>
+      <p>Average Rating</p>
+    </div>
+    <div class="promise-stat">
+      <h3>100%</h3>
+      <p>Fresh Daily</p>
+    </div>
+  </div>
+</section>
+<footer id="footer">
+  <div class="footer-brand">
+    <h3>Veloura Bakery</h3>
+    <p>Handcrafted with love.<br>Every bite is a celebration.<br>Traditional flavors, modern artistry.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Navigate</h4>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menupage.html">Menu</a></li>
+      <li><a href="achievement.html">Our Story</a></li>
+      <li><a href="#footer">Contact</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Contact</h4>
+    <p>
+      <a href="https://wa.me/+919667296838" target="_blank">WhatsApp: +91 96672 96838</a><br>
+      <a href="https://www.instagram.com/velourabysugarmumma?igsh=ZGtqb201ZzBjcnNs" target="_blank">Instagram: @veloura.sugarmumma</a><br>
+      Mon - Sat: 9am - 9pm
+    </p>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Veloura by Sugar Mumma. All rights reserved.</p>
+    <p class="footer-gold">Made with 🤍 & lots of sugar</p>
+  </div>
+</footer>
+
+</body>
+</html>
